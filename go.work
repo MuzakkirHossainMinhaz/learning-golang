@@ -1,4 +1,4 @@
-go 1.27.2
+go 1.27.4
 
 use (
 	./01-hello-world
@@ -18,4 +18,7 @@ use (
 	./15-functions
 	./16-methods
 	./17-defer
+	./18-file-io
+	./19-web-requests
+	./20-urls
 )
