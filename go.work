@@ -21,4 +21,6 @@ use (
 	./18-file-io
 	./19-web-requests
 	./20-urls
+	./21-http-verbs
+	./22-json
 )
