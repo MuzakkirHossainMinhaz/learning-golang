@@ -75,6 +75,10 @@ func main() {
 		Count:   1,
 	}
 	fmt.Printf("Result: %+v\n", result)
+
+	fmt.Println("\n11. A named string type plus constants provides enum-like values")
+	changeOrderStatus(Prepared)
+	fmt.Printf("Order status: %s\n", Delivered)
 }
 
 // Uppercase field names are exported; lowercase names are unexported outside this package.
@@ -94,6 +98,20 @@ type Address struct {
 type Point struct {
 	X int
 	Y int
+}
+
+// OrderStatus is a named string type. Constants document the allowed states.
+type OrderStatus string
+
+const (
+	Received  OrderStatus = "received"
+	Confirmed             = "confirmed"
+	Prepared              = "prepared"
+	Delivered             = "delivered"
+)
+
+func changeOrderStatus(status OrderStatus) {
+	fmt.Printf("Changing order status to %q\n", status)
 }
 
 // Embedding makes User's fields and methods available through Account.
