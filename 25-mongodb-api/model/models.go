@@ -1,0 +1,10 @@
+package model
+
+import "go.mongodb.org/mongo-driver/bson/primitive"
+
+// Movie maps a MongoDB movie document to the JSON representation used by the API.
+type Movie struct {
+	ID      primitive.ObjectID `json:"_id,omitempty" bson:"_id,omitempty"`
+	Movie   string             `json:"movie" bson:"movie"`
+	Watched bool               `json:"watched" bson:"watched"`
+}

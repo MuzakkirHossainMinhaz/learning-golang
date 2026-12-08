@@ -25,4 +25,5 @@ use (
 	./22-json
 	./23-modules
 	./24-building-rest-api
+	./25-mongodb-api
 )
