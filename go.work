@@ -24,4 +24,5 @@ use (
 	./21-http-verbs
 	./22-json
 	./23-modules
+	./24-building-rest-api
 )
