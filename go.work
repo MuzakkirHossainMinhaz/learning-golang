@@ -27,4 +27,5 @@ use (
 	./24-building-rest-api
 	./25-mongodb-api
 	./26-goroutines
+	./27-mutexes-and-waitgroups
 )
