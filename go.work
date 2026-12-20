@@ -28,4 +28,5 @@ use (
 	./25-mongodb-api
 	./26-goroutines
 	./27-mutexes-and-waitgroups
+	./28-channels
 )
