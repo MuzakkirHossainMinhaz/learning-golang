@@ -58,9 +58,14 @@ func main() {
 		fmt.Printf("%s costs %d\n", item, price)
 	}
 
+	fmt.Println("\nA map can also be ranged over for keys only")
+	for item := range prices {
+		fmt.Println("Item:", item)
+	}
+
 	fmt.Println("\n8. Range over a string iterates Unicode code points (runes)")
-	for byteIndex, character := range "Golang" {
-		fmt.Printf("byte index %d: %c\n", byteIndex, character)
+	for byteIndex, character := range "Goλ" {
+		fmt.Printf("byte index %d: rune %q\n", byteIndex, string(character))
 	}
 
 	fmt.Println("\n9. Range over an integer iterates from zero up to, but not including, it")

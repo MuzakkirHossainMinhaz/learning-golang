@@ -60,6 +60,14 @@ func main() {
 	var missingUser *User
 	fmt.Println(missingUser.Greeting())
 
+	fmt.Println("\n10. An interface lets a processor use interchangeable payment gateways")
+	payments := PaymentProcessor{gateway: PayPalGateway{}}
+	payments.MakePayment(100)
+	payments.Refund(25, "account-123")
+
+	testPayments := PaymentProcessor{gateway: FakePaymentGateway{}}
+	testPayments.MakePayment(25)
+
 	// Go does not support method overloading. Each method name must be unique
 	// for its receiver type, and methods cannot be declared on non-local types.
 }
@@ -114,6 +122,43 @@ type Notifier interface {
 
 type BirthdayCelebrant interface {
 	HaveBirthday()
+}
+
+type PaymentGateway interface {
+	Pay(amount float32)
+	Refund(amount float32, account string)
+}
+
+type PaymentProcessor struct {
+	gateway PaymentGateway
+}
+
+func (p PaymentProcessor) MakePayment(amount float32) {
+	p.gateway.Pay(amount)
+}
+
+func (p PaymentProcessor) Refund(amount float32, account string) {
+	p.gateway.Refund(amount, account)
+}
+
+type PayPalGateway struct{}
+
+func (PayPalGateway) Pay(amount float32) {
+	fmt.Printf("Making payment with PayPal: %.2f\n", amount)
+}
+
+func (PayPalGateway) Refund(amount float32, account string) {
+	fmt.Printf("Refunding %.2f to %s with PayPal\n", amount, account)
+}
+
+type FakePaymentGateway struct{}
+
+func (FakePaymentGateway) Pay(amount float32) {
+	fmt.Printf("Simulating payment for tests: %.2f\n", amount)
+}
+
+func (FakePaymentGateway) Refund(amount float32, account string) {
+	fmt.Printf("Simulating refund for tests: %.2f to %s\n", amount, account)
 }
 
 // Notify has a value receiver, so both User and *User implement Notifier.

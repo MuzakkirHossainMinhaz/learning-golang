@@ -50,6 +50,10 @@ func main() {
 	fmt.Println("Generic maximum:", maximum(12, 20))
 	fmt.Println("Generic maximum:", maximum("Go", "Golang"))
 
+	// A generic function can use different constraints for separate type parameters.
+	fmt.Println("Generic slice labels:")
+	printSlice([]bool{true, false, true}, "enabled")
+
 	// A closure remembers and updates the variable from its enclosing scope.
 	next := counter()
 	fmt.Println("Counter:", next(), next(), next())
@@ -114,6 +118,12 @@ func maximum[T interface {
 		return a
 	}
 	return b
+}
+
+func printSlice[T comparable, V string](items []T, label V) {
+	for _, item := range items {
+		fmt.Println(item, label)
+	}
 }
 
 // counter returns a closure that retains its own count between calls.
